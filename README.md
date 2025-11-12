@@ -1,98 +1,108 @@
-# Teste Técnico para a vaga de Engenheiro de Software no projeto UEFS - Netra
+## UEFS API
 
-Este desafio técnico é destinado aos candidatos à posição de Engenheiro de Software no projeto UEFS - NETRA. O objetivo é avaliar competências práticas em desenvolvimento de software por meio da criação de uma API RESTful utilizando PHP (Laravel 8 ou superior), um Sistema de Gerenciamento de Banco de Dados (SGBD) de sua escolha, e Docker.
+📋 Sobre o Projeto
 
-O prazo para a realização do teste é de 5 dias corridos, e a entrega deve ser feita por meio de um repositório no GitHub.
+API RESTful desenvolvida em Laravel para gerenciamento de Usuários, Posts e Tags com relacionamentos muitos-para-muitos. A aplicação inclui CRUD completo e testes automatizados.
 
-Para participar, faça um fork deste repositório, aplique a solução proposta e envie para nossa análise.
+## COMO RODAR O PROJETO
 
----
+### Criar um arquivo ".env" na raíz do projeto e colocar os dados abaixo:
 
-## Escopo do Teste Técnico
+```
+APP_NAME=Laravel
+APP_ENV=local
+APP_KEY=base64:AHslvZ9k5OqfECTeZBYyrNJEkmBrJcdar0D+YYi1EpA=
+APP_DEBUG=true
+APP_URL=http://localhost:8000
 
-Você deverá desenvolver uma API RESTful com as seguintes funcionalidades:
+APP_LOCALE=en
+APP_FALLBACK_LOCALE=en
+APP_FAKER_LOCALE=en_US
 
-- CRUD de **Usuários**
-- CRUD de **Posts**
-- CRUD de **Tags**
+APP_MAINTENANCE_DRIVER=file
+# APP_MAINTENANCE_STORE=database
 
-### Regras de Relacionamento
+# PHP_CLI_SERVER_WORKERS=4
 
-- Um **usuário** pode ter várias **postagens**.
-- Uma **postagem** pode conter várias **tags** (palavras-chave).
+BCRYPT_ROUNDS=12
 
-### Requisitos Técnicos do Projeto
+LOG_CHANNEL=stack
+LOG_STACK=single
+LOG_DEPRECATIONS_CHANNEL=null
+LOG_LEVEL=debug
 
-- Todas as rotas devem seguir o padrão `/api`, por exemplo: `/api/posts`.
-- Fornecer um `Dockerfile` e `docker-compose.yml` para execução do projeto.
-- Incluir documentação(README) clara sobre como rodar o projeto localmente, como testar os endpoints, visão geral da arquitetura e estrutura do projeto e destaques sobre decisões técnicas e particularidades da implementação.
+DB_CONNECTION=pgsql
+DB_HOST=db
+DB_PORT=5432
+DB_DATABASE=laravel
+DB_USERNAME=laravel
+DB_PASSWORD=password
 
----
+SESSION_DRIVER=database
+SESSION_LIFETIME=120
+SESSION_ENCRYPT=false
+SESSION_PATH=/
+SESSION_DOMAIN=null
 
-## Avaliação Técnica (durante o **teste prático**)
+BROADCAST_CONNECTION=log
+FILESYSTEM_DISK=local
+QUEUE_CONNECTION=database
 
-Serão avaliados os seguintes pontos conforme o nível de senioridade:
+CACHE_STORE=database
+# CACHE_PREFIX=
 
-### Para Todos os Níveis
+MEMCACHED_HOST=127.0.0.1
 
-- Conhecimento e uso de recursos do Laravel  
-- Familiaridade com Docker e Docker Compose  
-- Organização, clareza e estrutura do código  
-- Implementação funcional da API RESTful  
-- Utilização adequada do banco de dados escolhido  
+REDIS_CLIENT=phpredis
+REDIS_HOST=redis
+REDIS_PASSWORD=null
+REDIS_PORT=6379
 
-### Nível Júnior
+MAIL_MAILER=log
+MAIL_SCHEME=null
+MAIL_HOST=127.0.0.1
+MAIL_PORT=2525
+MAIL_USERNAME=null
+MAIL_PASSWORD=null
+MAIL_FROM_ADDRESS="hello@example.com"
+MAIL_FROM_NAME="${APP_NAME}"
 
-- Fundamentos de lógica de programação  
-- Conhecimento básico dos princípios SOLID  
-- Adesão aos padrões PSR (estilo de código PHP)  
-- Uso inicial de testes (PHPUnit ou Pest) — **não obrigatório**  
+AWS_ACCESS_KEY_ID=
+AWS_SECRET_ACCESS_KEY=
+AWS_DEFAULT_REGION=us-east-1
+AWS_BUCKET=
+AWS_USE_PATH_STYLE_ENDPOINT=false
 
-### Nível Pleno
+VITE_APP_NAME="${APP_NAME}"
 
-- Lógica de programação mais estruturada  
-- Aplicação consistente dos princípios SOLID  
-- Implementação de testes unitários (PHPUnit ou Pest)  
-- Boas práticas de performance e legibilidade do código  
+```
 
-### Nível Sênior
+### Seguir os seguintes passos via terminal no diretório raíz do projeto:
 
-- Arquitetura bem definida e organização do projeto  
-- Uso estratégico dos princípios SOLID em componentes reutilizáveis  
-- Testes completos (unitários e, se possível, de integração)  
-- Otimizações de performance no código e consultas  
-- Documentação técnica clara e abrangente (API, arquitetura, setup)  
-- Uso de boas práticas de versionamento e estruturação do repositório  
+<ol>
+    <li>Executar o comando: "<b>composer install</b>"</li>
+    <li>Executar o comando: "<b>docker compose up --build -d</b>"</li>
+    <li>Executar o comando: "<b>docker compose exec app php artisan migrate</b>"</li>
+</ol>
 
----
+## COMO TESTAR
 
-## Avaliação Complementar (durante a **entrevista técnica**)
+### Postman
 
-Após a entrega e análise do teste prático, os candidatos que avançarem para a próxima etapa participarão de uma entrevista técnica, onde serão avaliados critérios como:
+Abra o postman e import o arquivo "<b>UEFS.postman_collection.json</b>" dentro do diretório "postman" na raíz do projeto.
 
-- Clareza na explicação de decisões técnicas  
-- Capacidade de análise e resolução de problemas  
-- Conhecimento sobre arquitetura de software e design de soluções  
-- Abordagem colaborativa e visão de liderança técnica (para cargos mais seniores)  
-- Nível de profundidade em testes, padrões, e boas práticas além do que foi entregue  
+### Testes unitário e de integração
 
----
+#### => Todos os testes
+- php artisan test
 
-## Recursos Opcionais (recomendados, mas não obrigatórios)
+#### => Testes unitários específicos
+- Executar o comando: "<b>php artisan test tests/Feature/UsuarioApiTest.php</b>"<br />
+- Executar o comando: "<b>php artisan test tests/Feature/PostApiTest.php</b>"<br />
+- Executar o comando: "<b>php artisan test tests/Feature/TagApiTest.php</b>"<br />
 
-- Documentação automática com Swagger ou Scribe  
-- Interface gráfica simples para consulta dos dados (React, Vue, Blade, Livewire, etc.)  
-
----
-
-## Retorno
-
-Após a análise técnica:
-
-- Se aprovado, entraremos em contato para a entrevista técnica.  
-- Se não aprovado, forneceremos um retorno com os principais pontos de melhoria observados.
-
----
-
-**Boa sorte!**  
-Equipe de Desenvolvimento NETRA – Projeto UEFS
+#### => Testes de integração
+- Executar o comando: "<b>php artisan test tests/Feature/integration/FullSystemIntegrationTest.php</b>"<br />
+- Executar o comando: "<b>php artisan test tests/Feature/integration/UsuarioCrudIntegrationTest.php</b>"<br />
+- Executar o comando: "<b>php artisan test tests/Feature/integration/PostCrudIntegrationTest.php</b>"<br />
+- Executar o comando: "<b>php artisan test tests/Feature/integration/TagCrudIntegrationTest.php</b>"

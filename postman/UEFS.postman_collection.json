@@ -1,0 +1,677 @@
+{
+	"info": {
+		"_postman_id": "2cc9c703-ae67-4c53-9a79-f034be14623b",
+		"name": "UEFS",
+		"description": "API UEFS - NETRA",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "19527350",
+		"_collection_link": "https://galactic-resonance-325169.postman.co/workspace/0d0b129b-c623-477d-a988-fd58d5dc6236/collection/19527350-2cc9c703-ae67-4c53-9a79-f034be14623b?action=share&source=collection_link&creator=19527350"
+	},
+	"item": [
+		{
+			"name": "usuarios",
+			"item": [
+				{
+					"name": "REGISTER - /api/auth/register",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nome\": \"João Silva\",\n    \"email\": \"joao@email.com\",\n    \"password\": \"senha123\",\n    \"password_confirmation\": \"senha123\",\n    \"data_nascimento\": \"1990-05-15\"\n  }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/api/auth/register",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "LOGIN - /api/auth/login",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"joao@email.com\",\n    \"password\": \"senha123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/api/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "CREATE - /api/usuarios",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "2|XZ8rhMSrg5XpuI0GQVQhbXpMmzaEj82CqFO7MqDZc73db0c0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nome\": \"João Silva Logado\",\n    \"email\": \"joao_logado@email.com\",\n    \"password\": \"senha1234\",\n    \"password_confirmation\": \"senha1234\",\n    \"data_nascimento\": \"2000-01-01\"\n  }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/api/usuarios",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"usuarios"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UPDATE - /api/usuarios/{id_usuario}",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "2|XZ8rhMSrg5XpuI0GQVQhbXpMmzaEj82CqFO7MqDZc73db0c0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"nome\": \"João Silva Logado Atualizado\",\n    \"email\": \"joao_logado_atualizado@email.com\",\n    \"password\": \"senha4321\",\n    \"password_confirmation\": \"senha4321\",\n    \"data_nascimento\": \"1950-01-01\"\n  }",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/api/usuarios/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"usuarios",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET (ALL) - /api/usuarios",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "2|XZ8rhMSrg5XpuI0GQVQhbXpMmzaEj82CqFO7MqDZc73db0c0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/usuarios",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"usuarios"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET - /api/usuarios/{id_usuario}",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "2|XZ8rhMSrg5XpuI0GQVQhbXpMmzaEj82CqFO7MqDZc73db0c0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/usuarios/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"usuarios",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DELETE - /api/usuarios/{id_usuario}",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "2|XZ8rhMSrg5XpuI0GQVQhbXpMmzaEj82CqFO7MqDZc73db0c0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/usuarios/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"usuarios",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "LOGOUT - /api/auth/logout",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "2|XZ8rhMSrg5XpuI0GQVQhbXpMmzaEj82CqFO7MqDZc73db0c0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/api/auth/logout",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"auth",
+								"logout"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "tags",
+			"item": [
+				{
+					"name": "CREATE - /api/tags",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "2|XZ8rhMSrg5XpuI0GQVQhbXpMmzaEj82CqFO7MqDZc73db0c0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"titulo\": \"#uefs\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/api/tags",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"tags"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "UPDATE - /api/tags/{id_tag}",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "2|XZ8rhMSrg5XpuI0GQVQhbXpMmzaEj82CqFO7MqDZc73db0c0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"titulo\": \"#uefsapi\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/api/tags/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"tags",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET (ALL) - /api/tags",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "2|XZ8rhMSrg5XpuI0GQVQhbXpMmzaEj82CqFO7MqDZc73db0c0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/tags",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"tags"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET - /api/tags/{id_tag}",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "2|XZ8rhMSrg5XpuI0GQVQhbXpMmzaEj82CqFO7MqDZc73db0c0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/tags/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"tags",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DELETE - /api/tags/{id_tag}",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "2|XZ8rhMSrg5XpuI0GQVQhbXpMmzaEj82CqFO7MqDZc73db0c0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/tags/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"tags",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "posts",
+			"item": [
+				{
+					"name": "CREATE - /api/posts",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"accept": true
+						}
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "2|XZ8rhMSrg5XpuI0GQVQhbXpMmzaEj82CqFO7MqDZc73db0c0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Cookie",
+								"value": "XSRF-TOKEN=eyJpdiI6IjYxNTdnQTYxS200VDUzT0QydVlDbXc9PSIsInZhbHVlIjoiRGExbnRBWDdqNDdyMGg4WjRMenhNcVY2MmIyQmFlSWRCMEVweFFlYmt3eGN0dEZCbzcwc3hJdHBpeGJDeHp4YnlLaDJvMitmblRObXFvVHJUV2VaL25EdnF0RXlJZkY5dWcyZHFJQ0owRmlJMzVsOHF5RUtlMDcxRjVwSGpaME8iLCJtYWMiOiIzZGE1YmQ3MTYzNjU1ZDNhYjZjMjIxMDdiODVmZjkyYmI1Yjg2MzIzZjc4ZTJmNjM5MzJlNzQ0YzE2YzZhODEyIiwidGFnIjoiIn0%3D; laravel-session=eyJpdiI6IlZ5MEhPMTBaU2VLbEJVZHhnNlh5Vnc9PSIsInZhbHVlIjoibEhKZFJ2bGFsSC9zS1RNYWtwMGQ5N0dQVUw5ZGhPOFpKOWplR1RoNmgyUmFOblpiKzdJNlhJUkJrV2VKUUtrWXFVTXZBKzJFMnRnRVB5SHFuRm04eENuaCtIMnAwa3Mzb2FUS1VDNDhBNVVaU0I3a0RYTTdIQUdObll3aEJTT0siLCJtYWMiOiJkNDIwMzExYmJjZDY2YjJjOWFkM2E2ZTRkYzNlYWQ5OWVmODk4ZDRjMzQzZDVhZTRlNzU1ODNmMGI2NjIzNjA0IiwidGFnIjoiIn0%3D"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"id_usuario\": 1,\n    \"data\": \"2025-11-11\",\n    \"conteudo\": \"Post 1\",\n    \"tags\": [1]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/api/posts",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"posts"
+							]
+						},
+						"description": "Generated from cURL: curl --location 'http://localhost:8000/api/usuarios' \\\n--header 'Content-Type: application/json' \\\n--header 'Cookie: XSRF-TOKEN=eyJpdiI6IjYxNTdnQTYxS200VDUzT0QydVlDbXc9PSIsInZhbHVlIjoiRGExbnRBWDdqNDdyMGg4WjRMenhNcVY2MmIyQmFlSWRCMEVweFFlYmt3eGN0dEZCbzcwc3hJdHBpeGJDeHp4YnlLaDJvMitmblRObXFvVHJUV2VaL25EdnF0RXlJZkY5dWcyZHFJQ0owRmlJMzVsOHF5RUtlMDcxRjVwSGpaME8iLCJtYWMiOiIzZGE1YmQ3MTYzNjU1ZDNhYjZjMjIxMDdiODVmZjkyYmI1Yjg2MzIzZjc4ZTJmNjM5MzJlNzQ0YzE2YzZhODEyIiwidGFnIjoiIn0%3D; laravel-session=eyJpdiI6IlZ5MEhPMTBaU2VLbEJVZHhnNlh5Vnc9PSIsInZhbHVlIjoibEhKZFJ2bGFsSC9zS1RNYWtwMGQ5N0dQVUw5ZGhPOFpKOWplR1RoNmgyUmFOblpiKzdJNlhJUkJrV2VKUUtrWXFVTXZBKzJFMnRnRVB5SHFuRm04eENuaCtIMnAwa3Mzb2FUS1VDNDhBNVVaU0I3a0RYTTdIQUdObll3aEJTT0siLCJtYWMiOiJkNDIwMzExYmJjZDY2YjJjOWFkM2E2ZTRkYzNlYWQ5OWVmODk4ZDRjMzQzZDVhZTRlNzU1ODNmMGI2NjIzNjA0IiwidGFnIjoiIn0%3D' \\\n--data-raw '{\n    \"nome\": \"Teste Colares\",\n    \"email\": \"testecolares@gmail.com\",\n    \"data_nascimento\": \"2001-01-01\"\n}'"
+					},
+					"response": []
+				},
+				{
+					"name": "UPDATE - /api/posts/{id_post}",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "3|wjC1yZrfRvr5GvYP7MdcFPXNZdqf5Lay8fBnOc8E52c18da2",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"data\": \"2025-01-01\",\n    \"conteudo\": \"Post 1 atualizado\",\n    \"tags\": [1,2]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/api/posts/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"posts",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET (ALL) - /api/posts",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "2|XZ8rhMSrg5XpuI0GQVQhbXpMmzaEj82CqFO7MqDZc73db0c0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/posts",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"posts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "GET - /api/posts/{id_post}",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "2|XZ8rhMSrg5XpuI0GQVQhbXpMmzaEj82CqFO7MqDZc73db0c0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/posts/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"posts",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DELETE - /api/posts/{id_post}",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "2|XZ8rhMSrg5XpuI0GQVQhbXpMmzaEj82CqFO7MqDZc73db0c0",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/api/posts/1",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"api",
+								"posts",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
